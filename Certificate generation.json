@@ -1,0 +1,306 @@
+{
+  "name": "Certificate generation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -64
+      ],
+      "id": "f9fa7fad-5996-4fba-9df7-524c2aee5725",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1xF3mC0jD5h6DZDY5v6xrwncu05nTuQMhWX00l4PJHg8",
+          "mode": "list",
+          "cachedResultName": "Internal Hackathon Participants",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xF3mC0jD5h6DZDY5v6xrwncu05nTuQMhWX00l4PJHg8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 747589372,
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xF3mC0jD5h6DZDY5v6xrwncu05nTuQMhWX00l4PJHg8/edit#gid=747589372"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        -64
+      ],
+      "id": "d880e717-ec86-4404-abf7-df5d1feeb139",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nzTLoCOfQcqbqRq5",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.presentationId }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "slidesToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        -64
+      ],
+      "id": "5c288d0f-59d8-4ca7-954c-980607244a7e",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "KVSGpA5PGMxwkmJI",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "replaceText",
+        "presentationId": "1reGhVY9TKJzPz7xlTDz41g6yGWdtrZS89amvV6sS6TM",
+        "textUi": {
+          "textValues": [
+            {
+              "pageObjectIds": [
+                "g38d1a12d1d6_0_0"
+              ],
+              "text": "={{ $('Get row(s) in sheet').item.json.name }}",
+              "replaceText": "<name>"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSlides",
+      "typeVersion": 2,
+      "position": [
+        1424,
+        -64
+      ],
+      "id": "9039b83f-b1db-428b-a003-900cdc53db2f",
+      "name": "Replace text in a presentation1",
+      "credentials": {
+        "googleSlidesOAuth2Api": {
+          "id": "1FYvA7BGJheAB6ca",
+          "name": "Google Slides account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "replaceText",
+        "presentationId": "1reGhVY9TKJzPz7xlTDz41g6yGWdtrZS89amvV6sS6TM",
+        "textUi": {
+          "textValues": [
+            {
+              "pageObjectIds": [
+                "g38d1a12d1d6_0_0"
+              ],
+              "text": "<name>",
+              "replaceText": "={{ $('Get row(s) in sheet').item.json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSlides",
+      "typeVersion": 2,
+      "position": [
+        864,
+        -64
+      ],
+      "id": "8e68c4bb-0000-4292-b634-3890487a5402",
+      "name": "generation",
+      "credentials": {
+        "googleSlidesOAuth2Api": {
+          "id": "1FYvA7BGJheAB6ca",
+          "name": "Google Slides account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Loop Over Items').item.json.name }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1xX5ByZROlo5fiNickxNSufPcboYMZx53",
+          "mode": "list",
+          "cachedResultName": "Certificate_gene",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1xX5ByZROlo5fiNickxNSufPcboYMZx53"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1232,
+        -64
+      ],
+      "id": "178ab6ee-42e6-45ea-9211-7c2d79d9fc48",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "KVSGpA5PGMxwkmJI",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        672,
+        -128
+      ],
+      "id": "cd600ae1-187b-447e-bbc1-c32300942d75",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1616,
+        -64
+      ],
+      "id": "2200d631-d507-40ac-b992-c9e2f1b99dd1",
+      "name": "Wait",
+      "webhookId": "ac4c6a3b-9fde-4660-ac45-341cdf3ae813"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "generation": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace text in a presentation1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Replace text in a presentation1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "50a8f421-85cf-4d16-86b7-adf57efac1a2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "69060ce1c3eae5761429585417946047770568e5ae3640c6f16d854414dad3c7"
+  },
+  "id": "JOMIp0kD8IcLx2tO",
+  "tags": []
+}
